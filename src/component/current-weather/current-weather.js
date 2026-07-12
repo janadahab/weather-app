@@ -1,37 +1,34 @@
 import "./current-weather.css";
 
-const currentWeather = () => {
+const currentWeather = ({ data }) => {
   return (
     <div className="weather">
       <div className="top">
-        <p className="city">New York</p>
-        <p className="weather-description">Sunny</p>
+        <p className="city">{data.city}</p>
+        <p className="weather-description">{data.weather[0].description}</p>
       </div>
       <div>
-        <img alt="weather" className="weather-icon" src="icons/01d.png" />
+        <img alt="weather" className="weather-icon" src={`icons/${data.weather[0].icon}.png`} />
       </div>
       <div className="bottom">
-        <p className="temperature">20°C</p>
+        <p className="temperature">{Math.round(data.main.temp)}°C</p>
         <div className="details">
-            <div ClassName="parameter-row">
-                <span className="parameter-label">Details</span>
-            </div>
-             <div ClassName="parameter-row">
-                <span className="parameter-label">Feels like</span>
-                <span className="parameter-value">18°C</span>
-            </div>
-            <div ClassName="parameter-row">
-                <span className="parameter-label">wind</span>
-                <span className="parameter-value">2km/h</span>
-            </div>
-            <div ClassName="parameter-row">
-                <span className="parameter-label">humidity</span>
-                <span className="parameter-value">18%</span>
-            </div>
-            <div ClassName="parameter-row">
-                <span className="parameter-label">pressure</span>
-                <span className="parameter-value">1013 hPa</span>
-            </div>
+          <div className="parameter-row">
+            <span className="parameter-label">Feels like</span>
+            <span className="parameter-value">{Math.round(data.main.feels_like)}°C</span>
+          </div>
+          <div className="parameter-row">
+            <span className="parameter-label">Wind</span>
+            <span className="parameter-value">{Math.round(data.wind.speed)} m/s</span>
+          </div>
+          <div className="parameter-row">
+            <span className="parameter-label">Humidity</span>
+            <span className="parameter-value">{Math.round(data.main.humidity)}%</span>
+          </div>
+          <div className="parameter-row">
+            <span className="parameter-label">Pressure</span>
+            <span className="parameter-value">{data.main.pressure} hPa</span>
+          </div>
         </div>
       </div>
     </div>

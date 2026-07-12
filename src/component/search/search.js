@@ -1,6 +1,7 @@
 import { AsyncPaginate } from "react-select-async-paginate";
 import { useState } from "react";
 import { GEO_API_URL, geoApiOptions } from "../../api";
+import "./search.css";
 const Search = ({ onSearchChange }) => {
 
     const [search, setSearch] = useState(null);
@@ -31,14 +32,15 @@ const Search = ({ onSearchChange }) => {
     }
  
     return (
-        <AsyncPaginate
-            placeholder="Search for city"
-            debounceTimeout={600}
-            value={search}
-            onChange={handleOnChange}
-            loadOptions={loadOptions}
-        />
-   
+        <div className="search-container">
+            <AsyncPaginate
+                placeholder="Search for city"
+                debounceTimeout={600}
+                value={search}
+                onChange={handleOnChange}
+                loadOptions={loadOptions}
+            />
+        </div>
     )
 }
 export default Search;
